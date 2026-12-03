@@ -1,0 +1,352 @@
+/* Macify Menubar: la barra de menús de macOS 27 sobre GNOME.
+ * «Liquid Glass» se imita con capas translúcidas, un borde claro arriba y sombras suaves:
+ * GNOME Shell no puede desenfocar lo que hay detrás de un menú. */
+
+/* ---------- barra ---------- */
+
+#panel {
+  background-color: rgba(0, 0, 0, 0.12);
+  box-shadow: none;
+  border: none;
+}
+#panel .panel-button {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  font-weight: 500;
+}
+#panel .panel-button .system-status-icon {
+  icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+/* Sobre un fondo claro (lo decide Macify con el brillo de arriba del fondo): texto oscuro. */
+#panel.macify-bar-dark-text { background-color: rgba(255, 255, 255, 0.16); }
+#panel.macify-bar-dark-text .panel-button { color: #1d1d1f; text-shadow: none; }
+#panel.macify-bar-dark-text .panel-button .system-status-icon { icon-shadow: none; }
+
+.macify-logo-button { padding: 0 6px 0 10px; }
+.macify-logo { icon-size: 15px; }
+.macify-app-title { font-weight: bold; padding: 0 8px; }
+#panel .macify-menu-button { -natural-hpadding: 7px; -minimum-hpadding: 5px; }
+.macify-menu-title { font-weight: 500; }
+.macify-control-center { margin-left: 6px; }
+
+/* ---------- menús de la app ----------
+ * Fondo y texto los pone el tema (claro u oscuro, como el aspecto elegido); aquí sólo la
+ * forma de macOS: esquinas grandes, resaltado redondeado del color de acento y atajos
+ * en gris, que se leen bien en los dos aspectos. */
+
+.macify-app-menu .popup-menu-content,
+.macify-np-menu .popup-menu-content { border-radius: 14px; padding: 5px; }
+.macify-app-menu .popup-menu-item { border-radius: 8px; padding: 4px 10px; spacing: 10px; font-size: 13px; }
+.macify-app-menu .popup-menu-item:hover,
+.macify-app-menu .popup-menu-item:focus { background-color: -st-accent-color; color: #ffffff; }
+.macify-app-menu .popup-menu-icon { icon-size: 15px; }
+.macify-app-menu .popup-separator-menu-item { margin: 4px 8px; }
+.macify-menu-shortcut { color: rgba(128, 128, 128, 0.95); font-size: 12px; padding-left: 28px; }
+.macify-app-menu .popup-menu-item:hover .macify-menu-shortcut,
+.macify-app-menu .popup-menu-item:focus .macify-menu-shortcut { color: rgba(255, 255, 255, 0.85); }
+
+/* ---------- iconos de estado con su propio menú ---------- */
+
+#panel .macify-extra { -natural-hpadding: 6px; -minimum-hpadding: 4px; }
+.macify-extra-header { padding: 6px 10px 4px; }
+.macify-extra-title { font-size: 13px; font-weight: bold; }
+.macify-extra-value { font-size: 13px; color: rgba(128, 128, 128, 0.95); }
+.macify-extra-info.popup-menu-item { color: rgba(128, 128, 128, 0.95); font-size: 12px; padding-top: 2px; padding-bottom: 2px; }
+.macify-extra-section.popup-menu-item { color: rgba(128, 128, 128, 0.95); font-size: 11px; font-weight: bold; padding-bottom: 0; }
+
+/* ---------- Live Activities ---------- */
+
+#panel .macify-live-button { -natural-hpadding: 0; -minimum-hpadding: 0; background-color: transparent; box-shadow: none; }
+.macify-island {
+  background-color: rgba(12, 12, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 999px;
+  padding: 0 12px 0 8px;
+  margin: 2px 0;
+  spacing: 8px;
+  height: 22px;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition-duration: 200ms;
+}
+.macify-live-button:hover .macify-island,
+.macify-live-button:active .macify-island { background-color: rgba(30, 30, 34, 0.92); }
+.macify-island-icon { color: #ffffff; }
+/* Dictado: escuchando (micrófono rojo y barras con tu voz), escribiendo, grabando. */
+.macify-island-voice-recording .macify-island-icon,
+.macify-island-voice-rec .macify-island-icon { color: #ff453a; }
+.macify-island-voice-recording .macify-island-bar { background-color: #ff453a; }
+.macify-island-voice-processing .macify-island-icon { color: #0a84ff; }
+.macify-island.macify-island-voice-rec { border-color: rgba(255, 69, 58, 0.95); }
+.macify-island-label { font-size: 12px; font-weight: 600; text-shadow: none; }
+.macify-island-bars { spacing: 2px; height: 12px; }
+.macify-island-bar { width: 3px; height: 12px; border-radius: 2px; background-color: #30d158; }
+
+/* ---------- Ahora suena (colores del tema, como los demás menús) ---------- */
+
+.macify-np-menu .popup-menu-content { padding: 14px; min-width: 300px; }
+.macify-np.popup-menu-item { padding: 0; }
+/* El menú de la isla, opaco (nada se transparenta): claro u oscuro como el sistema. */
+.macify-np-menu.macify-np-light .popup-menu-content { background: rgba(246, 246, 248, 0.98) !important; background-color: rgba(246, 246, 248, 0.98) !important; color: #1d1d1f; }
+.macify-np-menu.macify-np-dark .popup-menu-content { background: rgba(34, 34, 38, 0.98) !important; background-color: rgba(34, 34, 38, 0.98) !important; color: #f5f5f7; }
+.macify-np-box { spacing: 10px; }
+.macify-np-header { spacing: 12px; }
+.macify-np-sources { spacing: 6px; }
+.macify-np-source {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  background-color: rgba(128, 128, 128, 0.16);
+}
+.macify-np-source:hover { background-color: rgba(128, 128, 128, 0.28); }
+.macify-np-source:checked { background-color: -st-accent-color; color: #ffffff; }
+.macify-np-art { border-radius: 10px; }
+.macify-np-title { font-size: 14px; font-weight: bold; }
+.macify-np-artist { font-size: 13px; color: rgba(128, 128, 128, 1); }
+.macify-np-app { font-size: 11px; color: rgba(128, 128, 128, 0.8); }
+.macify-np-time { font-size: 11px; color: rgba(128, 128, 128, 1); }
+.macify-np-controls { spacing: 22px; }
+.macify-np-button { border-radius: 999px; padding: 8px; transition-duration: 120ms; }
+.macify-np-button:hover { background-color: rgba(128, 128, 128, 0.18); }
+.macify-np-button:active { background-color: rgba(128, 128, 128, 0.30); }
+.macify-np-play StIcon { icon-size: 26px; }
+.macify-np-volume { spacing: 8px; }
+.macify-np-streams { spacing: 8px; padding-bottom: 6px; }
+.macify-np-stream-name { font-size: 11px; color: rgba(128, 128, 128, 0.9); padding-left: 2px; }
+.macify-np-volume-label { font-size: 11px; color: rgba(128, 128, 128, 0.9); max-width: 76px; min-width: 44px; }
+/* Todos los deslizadores (música, volumen, micrófono) gruesos, como el de Sonido. */
+.macify-slider,
+.macify-np-menu .slider {
+  -barlevel-height: 18px;
+  -barlevel-border-radius: 9px;
+  -barlevel-background-color: rgba(128, 128, 128, 0.30);
+  -barlevel-active-background-color: -st-accent-color;
+  -slider-handle-radius: 11px;
+  height: 24px;
+}
+
+/* ---------- indicador de volumen y brillo (arriba a la derecha, como macOS 27) ---------- */
+
+.osd-window.macify-osd {
+  margin: 38px 10px 0 0;
+  padding: 12px 16px 14px 14px;
+  min-width: 230px;
+  spacing: 12px;
+  border-radius: 18px;
+  text-align: left;
+  font-weight: normal;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.10), 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+.osd-window.macify-osd-dark {
+  color: #ffffff;
+  background-color: rgba(38, 38, 40, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.osd-window.macify-osd-light {
+  color: #1d1d1f;
+  background-color: rgba(248, 248, 250, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.70);
+}
+.osd-window.macify-osd StIcon { icon-size: 20px; }
+.osd-window.macify-osd > * { spacing: 6px; }
+.macify-osd-title { font-size: 13px; font-weight: bold; }
+.osd-window.macify-osd StLabel { font-size: 12px; margin: 0; }
+.osd-window.macify-osd .macify-osd-title { font-size: 13px; }
+.osd-window.macify-osd .level {
+  min-width: 200px;
+  height: 18px;
+  margin: 0;
+  border-radius: 9px;
+  -barlevel-height: 18px;
+  -barlevel-border-width: 0;
+}
+.osd-window.macify-osd-dark .level {
+  -barlevel-background-color: rgba(255, 255, 255, 0.18);
+  -barlevel-active-background-color: #ffffff;
+}
+.osd-window.macify-osd-light .level {
+  -barlevel-background-color: rgba(0, 0, 0, 0.12);
+  -barlevel-active-background-color: #3a3a3c;
+}
+
+/* ---------- miniatura de captura ---------- */
+
+.macify-shot {
+  padding: 5px;
+  border-radius: 14px;
+  background-color: rgba(250, 250, 252, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.macify-shot:hover { background-color: rgba(255, 255, 255, 0.98); }
+.macify-shot-box { spacing: 4px; }
+.macify-shot-image { border-radius: 9px; }
+.macify-shot-hint { font-size: 11px; color: #3a3a3c; text-align: center; padding: 1px 0 2px; }
+
+
+.macify-shot-actions { spacing: 6px; padding: 2px 0 1px; }
+.macify-shot-action { font-size: 11px; padding: 2px 12px; border-radius: 999px; color: #1d1d1f; background-color: rgba(0, 0, 0, 0.08); }
+.macify-shot-action:hover { background-color: rgba(0, 0, 0, 0.16); }
+
+/* ---------- recortar captura ---------- */
+
+.macify-crop { background-color: rgba(0, 0, 0, 0.55); }
+.macify-crop-picture { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5); }
+.macify-crop-box { border: 2px solid #ffffff; background-color: rgba(255, 255, 255, 0.10); }
+.macify-crop-bar { spacing: 10px; }
+.macify-crop-button { padding: 7px 20px; border-radius: 999px; color: #ffffff; background-color: rgba(255, 255, 255, 0.18); font-weight: bold; }
+.macify-crop-button:hover { background-color: rgba(255, 255, 255, 0.30); }
+.macify-crop-save { background-color: #0a84ff; }
+.macify-crop-save:hover { background-color: #3b9cff; }
+
+/* ---------- fecha y avisos: tarjetas como los widgets de macOS ----------
+ * El tema y Blur My Shell (menús de cristal) ponen sus reglas con !important: aquí van con
+ * más detalle en el selector para que ganen las de Apple (el mes y el día de hoy en rojo). */
+
+.datemenu-popover { padding: 8px; }
+.datemenu-popover .datemenu-calendar-column .calendar {
+  border-radius: 18px;
+  padding: 6px;
+  background-color: rgba(128, 128, 128, 0.14);
+}
+.datemenu-popover .world-clocks-button,
+.datemenu-popover .weather-button,
+.datemenu-popover .events-button { border-radius: 18px !important; }
+.datemenu-popover .message-list .message { border-radius: 16px; }
+.datemenu-popover #calendarArea .calendar .calendar-month-header .calendar-month-label {
+  color: #ff3b30 !important;
+  font-weight: bold;
+}
+.datemenu-popover #calendarArea .calendar .calendar-day.calendar-today {
+  color: #ffffff !important;
+  background-color: #ff3b30 !important;
+  font-weight: bold;
+}
+.datemenu-popover #calendarArea .calendar .calendar-day.calendar-today:hover,
+.datemenu-popover #calendarArea .calendar .calendar-day.calendar-today:focus { background-color: #ff5147 !important; }
+
+/* ---------- selectores (Alt+Tab y pantallas con Super+P): cristal como en macOS ----------
+ * El fondo lo pone el tema o el desenfoque de Blur My Shell; aquí la forma de Apple: esquinas
+ * grandes, un filo de luz y la elección marcada con un cuadro gris suave, no de color. */
+
+.switcher-list {
+  border-radius: 26px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.switcher-list .item-box { border-radius: 18px; padding: 18px 14px; }
+/* Las opciones son cuadradas: un poco más altas, para que «Join Displays» quepa entero. */
+.switcher-list .alt-tab-app { spacing: 8px; }
+.switcher-list .alt-tab-app StLabel { font-size: 12px; }
+.switcher-list .item-box:outlined { background-color: rgba(128, 128, 128, 0.18); }
+.switcher-list .item-box:selected { background-color: rgba(128, 128, 128, 0.34); }
+
+/* ---------- panel del dock: ventanas de la app y archivos recientes ---------- */
+
+.macify-dockpop {
+  padding: 10px;
+  spacing: 8px;
+  border-radius: 20px;
+  color: #ffffff;
+  background-color: rgba(38, 38, 40, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+.macify-dockpop-windows { spacing: 10px; }
+.macify-dockpop-window { padding: 8px; border-radius: 14px; }
+.macify-dockpop-window:hover { background-color: rgba(255, 255, 255, 0.16); }
+.macify-dockpop-title { font-size: 12px; max-width: 210px; padding-top: 6px; text-align: center; }
+.macify-dockpop-recents { spacing: 2px; min-width: 240px; }
+.macify-dockpop-heading { font-size: 11px; font-weight: bold; color: rgba(255, 255, 255, 0.6); padding: 2px 8px 4px; }
+.macify-dockpop-file { spacing: 4px; }
+.macify-dockpop-open { padding: 5px 8px; border-radius: 9px; text-align: left; }
+.macify-dockpop-open StBoxLayout { spacing: 8px; }
+.macify-dockpop-open:hover,
+.macify-dockpop-copy:hover { background-color: rgba(255, 255, 255, 0.16); }
+.macify-dockpop-copy { padding: 5px 8px; border-radius: 9px; color: rgba(255, 255, 255, 0.75); }
+
+/* ---------- historial del portapapeles (Super+V) ---------- */
+
+.macify-clip {
+  padding: 10px;
+  spacing: 0;
+  border-radius: 20px;
+  color: #ffffff;
+  background-color: rgba(30, 30, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+.macify-clip-header { padding: 4px 6px 10px; spacing: 10px; }
+.macify-clip-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: #ffffff;
+  background-gradient-direction: vertical;
+  background-gradient-start: #3a9bff;
+  background-gradient-end: #0a6cff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.macify-clip-title { font-weight: bold; font-size: 14px; }
+.macify-clip-count { font-size: 11px; color: rgba(255, 255, 255, 0.5); }
+.macify-clip-clear { font-size: 11px; padding: 4px 12px; border-radius: 999px; color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.08); }
+.macify-clip-clear:hover { background-color: rgba(255, 69, 58, 0.85); color: #ffffff; }
+.macify-clip-close { width: 24px; height: 24px; border-radius: 999px; color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.08); }
+.macify-clip-close:hover { background-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
+.macify-clip-scroll { border-radius: 14px; }
+.macify-clip-list { spacing: 2px; }
+.macify-clip-empty { padding: 22px 8px; color: rgba(255, 255, 255, 0.55); text-align: center; }
+.macify-clip-row { border-radius: 12px; padding: 0 4px 0 0; }
+.macify-clip-open { padding: 6px 8px; text-align: left; border-radius: 12px; }
+.macify-clip-open StBoxLayout { spacing: 10px; }
+.macify-clip-number {
+  min-width: 18px;
+  padding: 1px 0;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.macify-clip-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+.macify-clip-thumb { border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); }
+.macify-clip-text { font-size: 13px; max-width: 290px; }
+.macify-clip-detail { font-size: 11px; color: rgba(255, 255, 255, 0.5); padding-top: 1px; }
+.macify-clip-row:hover { background-color: rgba(255, 255, 255, 0.10); }
+.macify-clip-row:selected { background-color: rgba(10, 108, 255, 0.85); }
+.macify-clip-row:selected .macify-clip-detail { color: rgba(255, 255, 255, 0.75); }
+.macify-clip-row:selected .macify-clip-number,
+.macify-clip-row:selected .macify-clip-tile { background-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
+.macify-clip-actions { spacing: 2px; }
+.macify-clip-action { padding: 6px 8px; border-radius: 9px; color: rgba(255, 255, 255, 0.85); }
+.macify-clip-action:hover { background-color: rgba(255, 255, 255, 0.22); }
+.macify-clip-hint { font-size: 10px; color: rgba(255, 255, 255, 0.4); text-align: center; padding: 10px 0 2px; }
+.macify-clip-big {
+  padding: 8px;
+  max-width: 500px;
+  border-radius: 18px;
+  color: #ffffff;
+  background-color: rgba(38, 38, 40, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+.macify-clip-fulltext { padding: 6px 8px; font-size: 13px; max-width: 480px; }
+
+/* ---------- deslizadores del Centro de control con color, no grises ---------- */
+
+.quick-settings .quick-slider .slider,
+.quick-settings .quick-slider StSlider {
+  -barlevel-active-background-color: #ffb340 !important;
+  -barlevel-active-border-color: #ffb340 !important;
+}
+.quick-settings .quick-slider .slider:focus { -barlevel-active-background-color: #ffc266 !important; }
