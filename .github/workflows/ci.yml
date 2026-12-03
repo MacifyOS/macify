@@ -50,3 +50,38 @@ jobs:
       - run: npm run lint
       - name: Validate metadata
         run: python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('src/macify/data/extension/*/metadata.json')]"
+
+  deb:
+    name: Package (.deb) on Ubuntu 26.04
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04
+    steps:
+      - name: Build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3 dpkg-dev
+      - uses: actions/checkout@v4
+      - name: Build
+        run: packaging/debian/build.sh
+      - name: Install it like a user would
+        run: DEBIAN_FRONTEND=noninteractive apt-get install -y ./dist/macify_*_all.deb
+      - name: Check the installation
+        run: |
+          macify steps
+          test -x /usr/lib/macify/macify/data/root/macify-root.sh
+          test "$(stat -c %a /usr/lib/macify)" = 755
+      - name: Remove it
+        run: |
+          apt-get remove -y macify
+          test ! -e /usr/bin/macify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macify-deb
+          path: dist/macify_*_all.deb*
+
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck packaging/debian/build.sh tests/shell/*.sh

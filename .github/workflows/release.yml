@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          code="$(python3 -c 'import re,pathlib; print(re.search(r"__version__ = \"(.+)\"", pathlib.Path("src/macify/__init__.py").read_text())[1])')"
+          echo "tag=$tag code=$code"
+          test "$tag" = "$code"
+          grep -q "^## $tag " CHANGELOG.md
+
+      - name: Build the .deb package
+        run: packaging/debian/build.sh
+
+      - name: Release notes from the changelog
+        shell: python
+        run: |
+          import os, re
+          version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          section = re.search(rf"^## {re.escape(version)} .*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+          lines = []
+          for line in section.group(1).strip().splitlines():
+              # Join wrapped bullet lines so every item is one line on GitHub and the website.
+              if line.startswith("  ") and lines and lines[-1].startswith("- "):
+                  lines[-1] += " " + line.strip()
+              else:
+                  lines.append(line)
+          open("notes.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/macify_*_all.deb dist/macify_*_all.deb.sha256 \
+            --title "Macify ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
