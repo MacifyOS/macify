@@ -36,3 +36,17 @@ jobs:
           .venv/bin/ruff format --check .
       - name: Test
         run: .venv/bin/pytest
+
+  extension:
+    name: GNOME Shell extension
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Validate metadata
+        run: python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('src/macify/data/extension/*/metadata.json')]"
