@@ -2,7 +2,14 @@
   "uuid": "macify-menubar@macify.dev",
   "name": "Macify Menubar",
   "description": "macOS-style menu bar (logo menu and active app name) and a dock you can reach in fullscreen.",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
-  "version": 25,
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "version": 26,
   "url": "https://github.com/MacifyOS/macify"
 }
