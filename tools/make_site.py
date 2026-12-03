@@ -61,7 +61,7 @@ def footer(home: str) -> str:
         <div class="footer-brand">
           <a class="brand" href="{home or "#top"}"><img src="assets/img/icon.svg" alt="">Macify</a>
           <p>A calm, Mac-inspired desktop for Ubuntu, from the boot screen to the dock. Free software, fully reversible.
-            Part of Macify OS.</p>
+            Part of Ubuntu Tools.</p>
           <a class="btn btn-ghost" href="{GITHUB}">{GITHUB_MARK}Source on GitHub</a>
         </div>
         <div class="footer-col">
@@ -91,7 +91,7 @@ def footer(home: str) -> str:
       </div>
       <div class="footer-bottom">
         <span>© 2026 Jose David Carranza Angarita · <a href="https://macifyos.github.io/dictado/">Dictado</a> ·
-          <a href="https://github.com/MacifyOS">Macify OS</a></span>
+          <a href="https://github.com/MacifyOS">Ubuntu Tools</a></span>
         <span>No cookies · No tracking · No account</span>
       </div>
       <p class="note">Built on WhiteSur and GNOME extensions, each under its own license. macOS is a trademark of

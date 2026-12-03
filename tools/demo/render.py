@@ -401,7 +401,7 @@ def outro(t, dur):
     centered_text(
         layer,
         230,
-        "Free and open source · GPL-3.0 · part of Macify OS · github.com/MacifyOS/macify",
+        "Free and open source · GPL-3.0 · part of Ubuntu Tools · github.com/MacifyOS/macify",
         30,
         REG,
         (255, 255, 255, 200),
