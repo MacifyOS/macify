@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Macify — A calm, Mac-inspired desktop for Ubuntu</title>
+  <meta name="description" content="Menu bar, dock, Live Activities, icons, wallpapers and boot screen with a macOS feel for Ubuntu. One click, fully reversible, free.">
+  <meta name="theme-color" content="#120f1d">
+  <meta property="og:title" content="Macify — A calm, Mac-inspired desktop for Ubuntu">
+  <meta property="og:description" content="One click, fully reversible, free.">
+  <meta property="og:image" content="https://macifyos.github.io/macify/images/banner.png">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- site:header -->
+  <header class="site-header" id="top">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/img/icon.svg" alt="">Macify</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#look">Screenshots</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#releases">What's new</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <a class="btn btn-ghost" href="https://github.com/MacifyOS/macify"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </header>
+  <!-- /site:header -->
+
+  <main>
+    <!-- ===================== Hero ===================== -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <img class="hero-icon reveal" src="assets/img/icon.svg" alt="">
+      <h1 id="hero-title" class="reveal" data-delay="1">Macify</h1>
+      <p class="tagline reveal" data-delay="1">Your Ubuntu, beautifully calm.</p>
+      <p class="lead reveal" data-delay="2">A menu bar, an animated dock, Live Activities and a new look from the boot screen to every icon. Set up in one click, undone in one click.</p>
+      <div class="hero-actions reveal" data-delay="2">
+        <a class="btn btn-primary" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Install Macify</a>
+        <a class="btn btn-ghost" href="#demo">Watch the demo</a>
+      </div>
+      <div class="hero-meta reveal" data-delay="3">
+        <span class="pill">Latest <b id="version">…</b></span>
+        <span class="pill">Ubuntu 26.04 · GNOME 50</span>
+        <span class="pill">Free · GPL v3</span>
+      </div>
+      <div class="video reveal" data-delay="3" id="demo">
+        <video controls preload="none" playsinline poster="images/demo-poster.jpg">
+          <source src="images/demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- ===================== Features ===================== -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Everything included</span>
+          <h2 id="features-title">Every corner, reimagined.</h2>
+          <p class="lead">Macify sets up each piece for you, shows its progress, and keeps a backup of your settings first.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card compact reveal"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18M3 16h12"/></svg></div><h3>Menu bar</h3><p>File, Edit, View, Window and Help for every app; battery, Wi‑Fi, Bluetooth and sound menus.</p></article>
+          <article class="card compact reveal" data-delay="1"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="2.5"/><path d="M7 15v-3M12 15V9M17 15v-4"/></svg></div><h3>Animated dock</h3><p>Floating glass with magnification, bounce, magic-lamp minimize and window previews.</p></article>
+          <article class="card compact reveal" data-delay="2"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="5" rx="2.5"/><path d="M5 13h14M5 17h9"/></svg></div><h3>Live Activities</h3><p>Music, charging and connections at the top, with Now Playing and a volume bar per app.</p></article>
+          <article class="card compact reveal" data-delay="3"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></div><h3>Icons</h3><p>Rounded icons that keep each app's own logo — and never a broken one.</p></article>
+          <article class="card compact reveal"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="7" cy="9" r="1"/><circle cx="10" cy="9" r="1"/><circle cx="13" cy="9" r="1"/></svg></div><h3>Windows</h3><p>Traffic-light buttons and clean title bars, light or dark.</p></article>
+          <article class="card compact reveal" data-delay="1"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 17c4-8 8-8 18-10M3 21c6-6 10-6 18-8"/></svg></div><h3>Wallpapers</h3><p>Nine original designs, each in light and dark; your accent color can follow them.</p></article>
+          <article class="card compact reveal" data-delay="2"><div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15h8"/></svg></div><h3>Boot and login</h3><p>A progress bar that follows your real startup, and a matching login screen.</p></article>
+          <article class="card compact reveal" data-delay="3"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M9 4h6v4H9zM5 8h14v12H5z"/><path d="M9 13h6"/></svg></div><h3>Clipboard and screenshots</h3><p>Super+V history of your last copies; screenshots slide in, ready to paste or crop.</p></article>
+          <article class="card compact reveal"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Customize, live</h3><p>Change the look, wallpaper and dock any time, without reinstalling.</p></article>
+          <article class="card compact reveal" data-delay="1"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M9 11l2 2 4-4"/></svg></div><h3>Doctor</h3><p>Finds what is broken or outdated and fixes it with one button.</p></article>
+          <article class="card compact reveal" data-delay="2"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Software Update</h3><p>New versions install from the app, verified, applying only what changed.</p></article>
+          <article class="card compact reveal" data-delay="3"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h3>Fully reversible</h3><p>Restore your original settings or uninstall everything, in one click.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Screenshots ===================== -->
+    <section class="section" id="look" aria-labelledby="look-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Take a look</span>
+          <h2 id="look-title">Guided, like a new Mac.</h2>
+        </div>
+        <div class="gallery">
+          <figure class="shot reveal"><img src="images/welcome.png" alt="Welcome screen of the Macify app" loading="lazy"><figcaption>A setup assistant guides you</figcaption></figure>
+          <figure class="shot reveal" data-delay="1"><img src="images/appearance.png" alt="Choosing light or dark appearance" loading="lazy"><figcaption>Light or dark, and an accent color</figcaption></figure>
+          <figure class="shot reveal" data-delay="2"><img src="images/dock.png" alt="Dock options with a live preview" loading="lazy"><figcaption>Your dock, previewed live</figcaption></figure>
+          <figure class="shot reveal"><img src="images/summary.png" alt="Summary of every change before it happens" loading="lazy"><figcaption>Every change, explained first</figcaption></figure>
+          <figure class="shot reveal" data-delay="1"><img src="images/manage.png" alt="Customize, check, restore or remove" loading="lazy"><figcaption>Customize, check, restore or remove</figcaption></figure>
+          <figure class="shot reveal" data-delay="2"><img src="images/doctor.png" alt="Doctor checking the installation" loading="lazy"><figcaption>Doctor keeps it healthy</figcaption></figure>
+          <figure class="shot wide reveal"><img src="images/dock-icons.png" alt="Rounded app icons in the dock" loading="lazy"><figcaption>Every app keeps its own logo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Dictado ===================== -->
+    <section class="section" aria-labelledby="dictado-title">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Optional · Dictado</span>
+          <h2 id="dictado-title">Speak. It types.</h2>
+          <p class="lead">Tick <b>Voice dictation</b> when you set up Macify and it installs <a href="https://macifyos.github.io/dictado/">Dictado</a>, our private dictation app, and shows it in the menu bar's Live Activities.</p>
+          <ul class="checks">
+            <li>Hold <kbd>Super</kbd> <kbd>J</kbd>, speak, and the text is typed where your cursor is</li>
+            <li>Live transcripts of meetings and classes</li>
+            <li>Whisper runs on your computer: no account, no cloud</li>
+          </ul>
+        </div>
+        <a class="reveal" data-delay="1" href="https://macifyos.github.io/dictado/"><img class="showcase-img" src="images/dictado.png" alt="Dictado" loading="lazy"></a>
+      </div>
+    </section>
+
+    <!-- ===================== Safety ===================== -->
+    <section class="section" id="safety" aria-labelledby="safety-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Safe by design</span>
+          <h2 id="safety-title">Change everything. Risk nothing.</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/></svg></div><h3>Backup first</h3><p>Every GNOME setting is saved before it changes. Restore puts them back.</p></article>
+          <article class="card reveal" data-delay="1"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><h3>Clean removal</h3><p>Uninstall Everything removes themes, icons, extensions, fonts and the boot and login screens.</p></article>
+          <article class="card reveal" data-delay="2"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>One password</h3><p>System screens go through a root-owned helper that only runs code from root folders.</p></article>
+          <article class="card reveal"><div class="icon-tile"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Verified downloads</h3><p>HTTPS from official sources, checked against their SHA-256 fingerprints.</p></article>
+          <article class="card reveal" data-delay="1"><div class="icon-tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div><h3>No kernel changes</h3><p>No modules or boot parameters; only the boot image is refreshed for the theme.</p></article>
+          <article class="card reveal" data-delay="2"><div class="icon-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Nothing exposed</h3><p>No network ports, no system services — only two small user services.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Apps ===================== -->
+    <section class="section" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Apps</span>
+          <h2 id="apps-title">Which apps take the style.</h2>
+          <p class="lead">Apps follow the system look in different ways, depending on how they are built and packaged.</p>
+        </div>
+        <div class="table-wrap reveal" data-delay="1">
+          <table>
+            <thead><tr><th>Kind of app</th><th>Window buttons &amp; theme</th><th>Icon</th></tr></thead>
+            <tbody>
+              <tr><td>GTK apps from apt (Files, Settings, Terminal…)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><td>Snap apps</td><td class="yes">Yes — Macify puts the theme inside each snap</td><td class="yes">Yes</td></tr>
+              <tr><td>VS Code, Firefox</td><td class="yes">Yes — set up by Macify</td><td class="yes">Yes</td></tr>
+              <tr><td>GTK apps in Flatpak</td><td class="part">Only if the runtime already exposes the theme</td><td class="yes">Yes</td></tr>
+              <tr><td>Chromium browsers, Electron and Flutter apps</td><td class="part">They draw their own title bar</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Install ===================== -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Install</span>
+          <h2 id="install-title">Download, double-click, done.</h2>
+          <p class="lead">Ubuntu 26.04 with GNOME 50. Every download is checked against its SHA-256 fingerprint.</p>
+        </div>
+        <div class="card reveal" data-delay="1">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" aria-controls="tab-deb" id="t-deb">Download</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="tab-command" id="t-command">One command</button>
+          </div>
+          <div class="tab-panel" id="tab-deb" role="tabpanel" aria-labelledby="t-deb">
+            <a class="btn btn-primary" id="download-deb" href="https://github.com/MacifyOS/macify/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Download for Ubuntu (.deb)</a>
+            <p class="note">Double-click the file and choose <b>Install</b> in the App Center. Then open <b>Macify</b> from your apps and follow the steps.</p>
+          </div>
+          <div class="tab-panel" id="tab-command" role="tabpanel" aria-labelledby="t-command" hidden>
+            <div class="code"><code>curl -fsSL https://macifyos.github.io/macify/install.sh | bash</code><button class="copy" type="button">Copy</button></div>
+            <p class="note">It downloads the latest release, checks its fingerprint and installs it with apt.</p>
+          </div>
+          <p class="note">Staying up to date: Macify checks for new versions once a day. Open <b>Macify → Check for Problems → Fix All</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Releases ===================== -->
+    <section class="section" id="releases" aria-labelledby="releases-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">What's new</span>
+          <h2 id="releases-title">Releases</h2>
+          <p class="lead">Every version, read live from GitHub.</p>
+        </div>
+        <div class="releases" id="release-list"><div class="card">Loading releases…</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Questions</span>
+          <h2 id="faq-title">Good to know</h2>
+        </div>
+        <div class="faq reveal" data-delay="1">
+          <details><summary>Can I go back to plain Ubuntu?</summary><p>Yes. Open Macify and choose <b>Restore Original Settings</b> or <b>Uninstall Everything</b>, then remove Macify in the App Center.</p></details>
+          <details><summary>Does it slow Ubuntu down?</summary><p>Macify avoids continuous background work: dock previews only check the pointer while you use the dock, and Live Activities stop updating when hidden, paused, locked or in fullscreen.</p></details>
+          <details><summary>What does it change for Flatpak apps?</summary><p>Nothing in their permissions. A Flatpak GTK app uses the system theme only if its runtime already exposes it.</p></details>
+          <details><summary>Is it macOS?</summary><p>No. Macify is an independent, original look for Ubuntu: its own wallpapers, icons and sounds, open fonts (Inter and JetBrains Mono). It is not affiliated with Apple or Canonical.</p></details>
+          <details><summary>What does this website collect?</summary><p>Nothing. No cookies, no analytics. It only asks GitHub for the list of releases. <a href="privacy.html">Privacy policy</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Call to action ===================== -->
+    <section class="wrap">
+      <div class="cta reveal">
+        <h2>Make Ubuntu feel like yours.</h2>
+        <p class="lead">Free and open source. Undo it any time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Install Macify</a>
+          <a class="btn btn-ghost" href="guide.html">Read the guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top"><img src="assets/img/icon.svg" alt="">Macify</a>
+          <p>A calm, Mac-inspired desktop for Ubuntu, from the boot screen to the dock. Free software, fully reversible.
+            Part of Macify OS.</p>
+          <a class="btn btn-ghost" href="https://github.com/MacifyOS/macify"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#releases">What's new</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="#faq">Questions</a></li>
+            <li><a href="https://github.com/MacifyOS/macify/issues/new/choose">Report a problem</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+            <li><a href="license.html">License (GPL v3)</a></li>
+            <li><a href="notices.html">Third-party notices</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jose David Carranza Angarita · <a href="https://macifyos.github.io/dictado/">Dictado</a> ·
+          <a href="https://github.com/MacifyOS">Macify OS</a></span>
+        <span>No cookies · No tracking · No account</span>
+      </div>
+      <p class="note">Built on WhiteSur and GNOME extensions, each under its own license. macOS is a trademark of
+        Apple Inc. Macify is an independent project, not affiliated with Apple or Canonical.</p>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><div><img alt=""><p></p></div></div>
+</body>
+</html>
