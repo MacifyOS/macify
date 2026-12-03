@@ -16,6 +16,9 @@ import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 
 const PAIR_DELAY_MS = 450;      // MPRIS cambia de título un instante después del flujo nuevo
 const SAVE_DELAY_MS = 800;
+// Right after a stream appears, its app or WirePlumber may still set its own starting volume.
+// For this long, a restored volume wins over any change that does not come from the person.
+const HOLD_MS = 2000;
 const MAX_SAVED = 200;
 // Nombres que los navegadores ponen a todos sus flujos: no dicen qué está sonando.
 const GENERIC = /^(playback|audiostream|audio stream|output|simple dsp|alsa playback|.*callbackdriver.*)$/i;
@@ -110,9 +113,12 @@ export class StreamVolumes extends Signals.EventEmitter {
     }
 
     _track(stream, isNew) {
-        const entry = {stream, title: this._ownTitle(stream), key: null};
+        const entry = {stream, title: this._ownTitle(stream), key: null, held: undefined, holdUntil: 0};
         this._entries.set(stream.id, entry);
-        stream.connectObject('notify::volume', () => this.emit('level-changed', stream.id),
+        stream.connectObject('notify::volume', () => {
+            this._keepHeld(entry);
+            this.emit('level-changed', stream.id);
+        },
             'notify::is-muted', () => this.emit('level-changed', stream.id), this);
         this._label(entry);
         this.emit('changed');
@@ -128,9 +134,9 @@ export class StreamVolumes extends Signals.EventEmitter {
             const app = `${stream.get_name() ?? ''}\n`;
             const saved = this._saved.get(entry.key) ?? (siblings ? undefined : this._saved.get(app));
             if (saved !== undefined)
-                this._apply(stream, saved);
+                this._hold(entry, saved);
             else if (siblings)
-                this._apply(stream, 1);
+                this._hold(entry, 1);
             this.emit('changed');
         });
     }
@@ -188,6 +194,24 @@ export class StreamVolumes extends Signals.EventEmitter {
             this.emit('changed');
     }
 
+    // Apply a restored volume and keep it for HOLD_MS against late changes from the app.
+    _hold(entry, level) {
+        entry.held = level;
+        entry.holdUntil = GLib.get_monotonic_time() / 1000 + HOLD_MS;
+        this._apply(entry.stream, level);
+    }
+
+    _keepHeld(entry) {
+        if (entry.held === undefined || GLib.get_monotonic_time() / 1000 > entry.holdUntil) {
+            entry.held = undefined;
+            return;
+        }
+        const level = entry.stream.volume / this._control.get_vol_max_norm();
+        if (Math.abs(level - entry.held) > 0.01)
+            this._later(0, () => this._entries.has(entry.stream.id) && entry.held !== undefined &&
+                this._apply(entry.stream, entry.held));
+    }
+
     _apply(stream, level) {
         stream.volume = Math.round(Math.max(0, Math.min(1, level)) * this._control.get_vol_max_norm());
         if (stream.is_muted && level > 0)
@@ -227,6 +251,7 @@ export class StreamVolumes extends Signals.EventEmitter {
         if (!entry)
             return;
         const level = Math.max(0, Math.min(1, value));
+        entry.held = undefined;     // the person decides now
         this._apply(entry.stream, level);
         this._remember(entry.key, level);
         // La app sola (sin título) también: Spotify recupera su volumen aunque cambie de canción.

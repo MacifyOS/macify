@@ -470,14 +470,17 @@ async function testDictadoIsland(macify) {
 
 // Volumen de cada fuente: dos pestañas de la misma app tienen barras independientes, y la que
 // vuelve a sonar recupera el volumen que se le puso.
-async function testAppVolume() {
-    const path = Main.extensionManager.lookup('macify-menubar@macify.dev').path;
-    const {StreamVolumes} = await import(`file://${path}/streamVolumes.js`);
+async function testAppVolume(macify) {
     const Volume = await import('resource:///org/gnome/shell/ui/status/volume.js');
     const control = Volume.getMixerControl();
     // Lo que el navegador anuncia por MPRIS: el título de la pestaña que empezó a sonar.
     const player = {busName: 'org.mpris.MediaPlayer2.pwcat', appName: 'pw-cat', title: 'Song A'};
-    const volumes = new StreamVolumes(() => [player]);
+    // Se prueba la instancia de la extensión: una segunda instancia aplicaría su propio volumen
+    // a los mismos flujos y las dos se pisarían. Sólo se cambia de dónde lee los reproductores.
+    const live = macify._parts.find(p => p.constructor.name === 'LiveActivities');
+    const volumes = live._nowPlaying._streamVolumes;
+    const realPlayers = volumes._players;
+    volumes._players = () => [player];
     const play = () => Gio.Subprocess.new(['pw-cat', '--playback', '--raw', '--format', 's16', '--rate', '48000',
         '--channels', '2', '-P', '{ media.name = Playback }', '/dev/zero'], Gio.SubprocessFlags.NONE);
     const mine = () => volumes.streams.filter(s => s.app === 'pw-cat');
@@ -519,7 +522,7 @@ async function testAppVolume() {
     } finally {
         tabA?.force_exit();
         tabB?.force_exit();
-        volumes.destroy();
+        volumes._players = realPlayers;
     }
     await sleep(300);
 }
@@ -1224,7 +1227,7 @@ async function run() {
         if (GLib.getenv('MACIFY_TEST_ONLY') === 'quick') {
             await testDockBounce();
             await testIslandIgnoresNotifications(macify);
-            await testAppVolume();
+            await testAppVolume(macify);
             await testClipboardHistory(macify);
             await testGtkWindowsOpaque();
             throw new Error('only quick checks requested');
@@ -1264,7 +1267,7 @@ async function run() {
         await testDockBounce();
         await testIslandIgnoresNotifications(macify);
         await testDictadoIsland(macify);
-        await testAppVolume();
+        await testAppVolume(macify);
         await testEditor();
         await testDockPreview(macify);
         await testClipboardHistory(macify);
