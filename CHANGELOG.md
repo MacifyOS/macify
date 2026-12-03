@@ -4,16 +4,26 @@ All notable changes to Macify are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## 0.26.0 — 2026-12-03
+## 0.26.1 — 2026-12-03
 
-Macify now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
+The organization is now **Ubuntu Tools** and its address changed.
 
 ### Changed
 
-- **Updates come from MacifyOS**: Software Update and Doctor read
-  [MacifyOS/macify](https://github.com/MacifyOS/macify/releases) releases, and the optional
-  Dictado installs from <https://macifyos.github.io/dictado/>.
-- **New website** at <https://macifyos.github.io/macify/>, with a lighter demo video, a screenshot
+- **New addresses**: the website is <https://ubuntutools.github.io/macify/> and the code is at
+  <https://github.com/UbuntuTools/macify>. Updates, the installer, Dictado's installer and every link
+  in the app use them.
+
+## 0.26.0 — 2026-12-03
+
+Macify now lives in the [UbuntuTools](https://github.com/UbuntuTools) organization.
+
+### Changed
+
+- **Updates come from UbuntuTools**: Software Update and Doctor read
+  [UbuntuTools/macify](https://github.com/UbuntuTools/macify/releases) releases, and the optional
+  Dictado installs from <https://ubuntutools.github.io/dictado/>.
+- **New website** at <https://ubuntutools.github.io/macify/>, with a lighter demo video, a screenshot
   gallery and the downloads of every release.
 - The project was reorganized: `src/` layout, tests and linting in CI on Ubuntu 26.04, and the
   `.deb` is installed and removed in CI before each release. Behaviour is the same as 0.25.0.
@@ -48,7 +58,7 @@ Macify now lives in the [MacifyOS](https://github.com/MacifyOS) organization.
 
 ## 0.20.0
 
-- **Voice dictation, optional.** The last setup page offers **Voice dictation (Dictado)**, off by default. [Dictado](https://macifyos.github.io/dictado/) is a separate open-source app: speak and it types where the cursor is, and it transcribes calls (what you hear and what you say, labelled “Me” and “Others”) and audio or video files. Speech is recognised locally by Whisper; about 350 MB of models download once and no audio leaves the computer. Macify runs Dictado's verified installer (no sudo; it only asks for your password if `ffmpeg` or Python's venv module are missing), the Doctor checks it when you chose it, and Uninstall Everything removes it too (your dictations and transcripts are kept). If Dictado is already installed, the option shows it.
+- **Voice dictation, optional.** The last setup page offers **Voice dictation (Dictado)**, off by default. [Dictado](https://ubuntutools.github.io/dictado/) is a separate open-source app: speak and it types where the cursor is, and it transcribes calls (what you hear and what you say, labelled “Me” and “Others”) and audio or video files. Speech is recognised locally by Whisper; about 350 MB of models download once and no audio leaves the computer. Macify runs Dictado's verified installer (no sudo; it only asks for your password if `ffmpeg` or Python's venv module are missing), the Doctor checks it when you chose it, and Uninstall Everything removes it too (your dictations and transcripts are kept). If Dictado is already installed, the option shows it.
 - **Dictado in the island.** While you dictate, the bubble shows a red microphone with bars that follow your voice, then “Writing…” while it turns speech into text; during a transcription it shows **REC** and the elapsed time. A click finishes the dictation or stops the transcription. Macify only listens to Dictado's status: it never touches the audio, and Dictado types the text itself.
 - **Read and open agent notifications from the island.** Clicking the island when an agent has news opens a card with each notification in full — who, what happened, how long ago and the whole text — with **Open** and **Dismiss**. Open brings the agent to the front, even for terminal agents whose notification has no action: Macify finds the window running it. If music is playing, Now Playing stays below.
 - The island's menu is now opaque, light or dark like the system, so it is readable over any wallpaper (Blur my Shell made it 65 % transparent).
