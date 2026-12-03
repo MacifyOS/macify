@@ -71,7 +71,9 @@ def scene_starts() -> list[float]:
     source = (HERE / "render.py").read_text()
     block = source[source.index("SCENES = [") :]
     block = block[: block.index("\n]\n")]
-    durations = [float(d) for d in re.findall(r"^    \((\d+\.\d+),", block, re.M)]
+    # Each scene opens a tuple at the list's indent: "(4.4, …" or, when the formatter splits
+    # it, "(" followed by the duration on the next line.
+    durations = [float(d) for d in re.findall(r"^    \(\s*(\d+\.\d+),", block, re.M)]
     overlap = float(re.search(r"^OVERLAP = (\d+\.\d+)", source, re.M).group(1))
     if len(durations) != SCENE_COUNT:
         sys.exit(f"render.py has {len(durations)} scenes, expected {SCENE_COUNT}: update NARRATION")
@@ -83,10 +85,8 @@ def scene_starts() -> list[float]:
 
 
 def api_key() -> str:
-    key = os.environ.get("ELEVENLABS_API_KEY") or (KEY_FILE.read_text().strip() if KEY_FILE.exists() else "")
-    if not key:
-        sys.exit("No ElevenLabs key: set ELEVENLABS_API_KEY or save it in ~/.config/elevenlabs/api_key")
-    return key
+    """The key, or "" when there is none: lines already in the cache need no key."""
+    return os.environ.get("ELEVENLABS_API_KEY") or (KEY_FILE.read_text().strip() if KEY_FILE.exists() else "")
 
 
 def speak(text: str, key: str) -> Path:
@@ -94,6 +94,8 @@ def speak(text: str, key: str) -> Path:
     target = CACHE / f"{digest}.mp3"
     if target.exists():
         return target
+    if not key:
+        sys.exit("No ElevenLabs key: set ELEVENLABS_API_KEY or save it in ~/.config/elevenlabs/api_key")
     body = {"text": text, "model_id": MODEL, "language_code": "en", "voice_settings": SETTINGS}
     request = urllib.request.Request(
         f"{API}/text-to-speech/{VOICE}?output_format=mp3_44100_128",

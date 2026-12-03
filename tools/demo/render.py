@@ -256,7 +256,7 @@ def _browser_chrome():
         d.ellipse((22 + i * 26, 18, 36 + i * 26, 32), fill=color)
     d.rounded_rectangle((BROWSER_W / 2 - 260, 10, BROWSER_W / 2 + 260, 42), 10, fill=(56, 54, 68))
     f = font(REG, 20)
-    url = "macifyos.github.io/macify"
+    url = "ubuntutools.github.io/macify"
     d.text((BROWSER_W / 2 - d.textlength(url, font=f) / 2, 14), url, font=f, fill=(220, 220, 230))
     return bar
 
@@ -275,7 +275,10 @@ def website(t, dur):
     page_image, chrome = _web
     frame = background(t)
     caption(
-        frame, t, "Start at the website", "macifyos.github.io/macify  ·  download the .deb, or install with one command"
+        frame,
+        t,
+        "Start at the website",
+        "ubuntutools.github.io/macify  ·  download the .deb, or install with one command",
     )
     stops = [(0.0, 0), (1.6, 0), (3.6, 1150), (5.0, 1150), (6.8, 2120), (dur, 2120)]
     scroll = 0
@@ -292,9 +295,9 @@ def website(t, dur):
     return frame
 
 
-COMMAND = "curl -fsSL https://macifyos.github.io/macify/install.sh | bash"
+COMMAND = "curl -fsSL https://ubuntutools.github.io/macify/install.sh | bash"
 OUTPUT = [
-    (3.1, "Downloading https://github.com/MacifyOS/macify/releases/download/v0.26.0/macify_0.26.0_all.deb"),
+    (3.1, "Downloading https://github.com/UbuntuTools/macify/releases/download/v0.26.0/macify_0.26.0_all.deb"),
     (3.6, "[sudo: authenticate] Password: ••••••••"),
     (4.3, "Unpacking macify…"),
     (4.8, "Setting up macify…"),
@@ -397,11 +400,11 @@ def outro(t, dur):
     place(frame, ICON.resize((220, 220), Image.Resampling.LANCZOS), (W - 220) / 2, 190 + 30 * (1 - k), k)
     layer = Image.new("RGBA", (W, 500), (0, 0, 0, 0))
     centered_text(layer, 0, "Macify", 110, BOLD)
-    centered_text(layer, 150, "macifyos.github.io/macify", 46, SEMI, (150, 190, 255, 255))
+    centered_text(layer, 150, "ubuntutools.github.io/macify", 46, SEMI, (150, 190, 255, 255))
     centered_text(
         layer,
         230,
-        "Free and open source · GPL-3.0 · part of Ubuntu Tools · github.com/MacifyOS/macify",
+        "Free and open source · GPL-3.0 · part of Ubuntu Tools · github.com/UbuntuTools/macify",
         30,
         REG,
         (255, 255, 255, 200),

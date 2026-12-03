@@ -14,7 +14,7 @@ from . import __version__
 from .assets import CACHE_DIR
 from .i18n import _
 
-REPO = "MacifyOS/macify"
+REPO = "UbuntuTools/macify"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 
 

@@ -19,10 +19,10 @@ dependencies = []
 dev = ["pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
 
 [project.urls]
-Homepage = "https://macifyos.github.io/macify/"
-Source = "https://github.com/MacifyOS/macify"
-Issues = "https://github.com/MacifyOS/macify/issues"
-Changelog = "https://github.com/MacifyOS/macify/blob/main/CHANGELOG.md"
+Homepage = "https://ubuntutools.github.io/macify/"
+Source = "https://github.com/UbuntuTools/macify"
+Issues = "https://github.com/UbuntuTools/macify/issues"
+Changelog = "https://github.com/UbuntuTools/macify/blob/main/CHANGELOG.md"
 
 [project.scripts]
 macify = "macify.__main__:main"

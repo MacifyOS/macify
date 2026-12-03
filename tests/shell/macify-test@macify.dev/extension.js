@@ -1173,7 +1173,7 @@ async function captureClipboard(macify) {
     board.set_content(St.ClipboardType.CLIPBOARD, 'image/png', new GLib.Bytes(png));
     await until(() => clip._items[0]?.kind === 'image', 3000);
     for (const text of ['sudo apt install ./macify_all.deb', 'Meeting moved to Thursday at 10:00',
-        'https://github.com/MacifyOS/macify', 'Thanks! I will send the slides tonight.']) {
+        'https://github.com/UbuntuTools/macify', 'Thanks! I will send the slides tonight.']) {
         board.set_text(St.ClipboardType.CLIPBOARD, text);
         await until(() => clip._items[0]?.text === text, 3000);
     }

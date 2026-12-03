@@ -11,7 +11,7 @@ analytics, and its website uses no cookies.
   SHA-256 fingerprint published by the project before anything runs.
 - Macify does not collect, store on a server or share personal data, usage data or crash reports.
 
-## Website (macifyos.github.io/macify)
+## Website (ubuntutools.github.io/macify)
 
 - No cookies, no local storage used for tracking, no analytics and no advertising.
 - No third-party scripts: the page runs only its own code.
@@ -27,6 +27,6 @@ its settings, run `macify uninstall`.
 
 ## Contact
 
-Questions about this notice: open an issue at https://github.com/MacifyOS/macify/issues.
+Questions about this notice: open an issue at https://github.com/UbuntuTools/macify/issues.
 
 *Last updated: 2026-11-11.*

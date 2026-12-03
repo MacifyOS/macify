@@ -43,7 +43,7 @@ mkdir -p "$web/profile"
 # Reduced motion: the site shows every section at once instead of revealing them on scroll.
 echo 'user_pref("ui.prefersReducedMotion", 1);' > "$web/profile/user.js"
 timeout 90 firefox --headless --no-remote --profile "$web/profile" --window-size=1440,5600 \
-    --screenshot "$web/web.png" "https://macifyos.github.io/macify/" > /dev/null 2>&1
+    --screenshot "$web/web.png" "https://ubuntutools.github.io/macify/" > /dev/null 2>&1
 mv "$web/web.png" "$work/web.png"
 
 echo "4/5 rendering"

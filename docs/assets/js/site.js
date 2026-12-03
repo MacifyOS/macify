@@ -2,7 +2,7 @@
 // install tabs, copy buttons and the release list from GitHub. No dependencies, no tracking.
 "use strict";
 
-const REPO = "MacifyOS/macify";
+const REPO = "UbuntuTools/macify";
 
 /* Header: glass background once the page scrolls ------------------------------ */
 function setupHeader() {

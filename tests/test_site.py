@@ -47,7 +47,7 @@ def test_installer_refuses_unverified_packages() -> None:
     script = (DOCS / "install.sh").read_text(encoding="utf-8")
     assert "published no fingerprint" in script
     assert "--proto-redir '=https'" in script
-    assert 'REPO="MacifyOS/macify"' in script
+    assert 'REPO="UbuntuTools/macify"' in script
 
 
 def test_local_links_and_images_exist() -> None:
