@@ -15,7 +15,7 @@
 
 Macify gives Ubuntu's GNOME desktop a calm, Mac-inspired look — from the boot screen to the dock —
 in one click. Everything it changes is backed up first and can be undone in one click. Part of
-[Macify OS](https://github.com/MacifyOS).
+[Ubuntu Tools](https://github.com/MacifyOS).
 
 ## A guided setup
 
