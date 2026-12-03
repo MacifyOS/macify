@@ -48,7 +48,7 @@ Section: gnome
 Priority: optional
 Architecture: all
 Maintainer: Jose David Carranza Angarita <ing.josedavidcarranzaangarita@gmail.com>
-Homepage: https://macifyos.github.io/macify/
+Homepage: https://ubuntutools.github.io/macify/
 Depends: python3, python3-gi, python3-pil, 7zip | p7zip-full, gir1.2-gtk-4.0, gir1.2-adw-1, pkexec | policykit-1, libglib2.0-bin, fontconfig, sassc, libxml2-utils, libglib2.0-dev-bin, curl
 Description: One-click macOS look for Ubuntu
  Assistant that turns the Ubuntu GNOME desktop into a macOS look: window

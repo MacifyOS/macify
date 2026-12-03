@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DOCS = REPO / "docs"
-GITHUB = "https://github.com/MacifyOS/macify"
+GITHUB = "https://github.com/UbuntuTools/macify"
 
 GITHUB_MARK = (
     '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 '
@@ -90,8 +90,8 @@ def footer(home: str) -> str:
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Jose David Carranza Angarita · <a href="https://macifyos.github.io/dictado/">Dictado</a> ·
-          <a href="https://github.com/MacifyOS">Ubuntu Tools</a></span>
+        <span>© 2026 Jose David Carranza Angarita · <a href="https://ubuntutools.github.io/dictado/">Dictado</a> ·
+          <a href="https://github.com/UbuntuTools">Ubuntu Tools</a></span>
         <span>No cookies · No tracking · No account</span>
       </div>
       <p class="note">Built on WhiteSur and GNOME extensions, each under its own license. macOS is a trademark of

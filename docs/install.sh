@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Installs the latest Macify from its official GitHub releases.
-#   curl -fsSL https://macifyos.github.io/macify/install.sh | bash
+#   curl -fsSL https://ubuntutools.github.io/macify/install.sh | bash
 # Checks the SHA-256 fingerprint GitHub publishes and that the package is "macify".
 set -euo pipefail
 
-REPO="MacifyOS/macify"
+REPO="UbuntuTools/macify"
 api="https://api.github.com/repos/$REPO/releases/latest"
 
 command -v apt-get >/dev/null || { echo "Macify needs Ubuntu (apt)."; exit 1; }

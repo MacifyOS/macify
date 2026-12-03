@@ -1,6 +1,6 @@
 """Dictado (opcional): dictado por voz y transcripción, en el propio equipo.
 
-Dictado es otro proyecto de Ubuntu Tools (github.com/MacifyOS/dictado). Macify sólo ofrece instalarlo, lo revisa
+Dictado es otro proyecto de Ubuntu Tools (github.com/UbuntuTools/dictado). Macify sólo ofrece instalarlo, lo revisa
 en «Buscar problemas» si la persona lo eligió, y muestra en la isla cuándo está escuchando o
 grabando. Ni el audio ni Whisper pasan por Macify: Dictado escribe el texto con su propia
 extensión. Su instalador comprueba la huella SHA-256 de la versión que descarga y no usa sudo.
@@ -14,7 +14,7 @@ from pathlib import Path
 from . import deps
 from .i18n import _
 
-INSTALL_URL = "https://macifyos.github.io/dictado/install.sh"
+INSTALL_URL = "https://ubuntutools.github.io/dictado/install.sh"
 EXTENSION = "dictado@dictado.dev"
 BUS_NAME = "dev.dictado.Dictado"
 HOME = Path.home()

@@ -23,7 +23,7 @@ import {_} from './i18n.js';
 import * as Keys from './keys.js';
 
 const FILES_APP = 'org.gnome.Nautilus.desktop';
-const WEBSITE = 'https://macifyos.github.io/macify/';
+const WEBSITE = 'https://ubuntutools.github.io/macify/';
 const TERMINALS = new Set([
     'org.gnome.Ptyxis.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Console.desktop',
     'com.mitchellh.ghostty.desktop', 'kitty.desktop', 'Alacritty.desktop', 'org.wezfurlong.wezterm.desktop',
