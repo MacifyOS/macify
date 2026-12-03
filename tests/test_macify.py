@@ -271,7 +271,9 @@ class WallpaperTests(unittest.TestCase):
             self._image(root / "wallpapers" / "loose.jpg", (1, 2, 3))
             self._image(root / "wallpapers" / "Landscapes" / "macos-hills.jpg", (4, 5, 6))
             self._image(root / "wallpapers" / "Landscapes" / "macos-hills-dark.jpg", (7, 8, 9))
+            # The bundled wallpapers, not whatever is installed in this computer's home folder.
             with (
+                mock.patch.object(wallpapers, "WALLPAPER_DIR", PACKAGE / "data" / "wallpapers"),
                 mock.patch.object(wallpapers, "assets_root", return_value=root),
                 mock.patch.object(wallpapers, "load_config", return_value={}),
             ):
